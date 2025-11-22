@@ -37,6 +37,22 @@ services:
     networks:
       hadoop_cluster:
         ipv4_address: "192.168.11.3"   
+  minio:
+    container_name: Minio
+    image: quay.io/minio/minio:latest
+    command: server /data --console-address ":9001"
+    ports:
+      - '9010:9000'
+      - '9001:9001'
+    volumes:
+      - ./minio/data:/data
+    environment:
+      - MINIO_ROOT_USER=admin
+      - MINIO_ROOT_PASSWORD_FILE=/run/secrets/minio_secret
+    secrets:
+      - minio_secret
+    restart: unless-stopped
+    
 networks:
   hadoop_cluster:
     driver: bridge
@@ -44,3 +60,7 @@ networks:
       driver: default
       config:
       - subnet:  192.168.11.0/24
+
+secrets:
+  minio_secret:
+    file: ./minio_pw.txt
