@@ -72,9 +72,9 @@ RUN set -eux && \
 # install python 
 COPY conf/requirements.txt /
 RUN set -eux && \
-    yum install python3 -y && \
-    yum install python3-pip -y && \
-    pip install -r /requirements.txt && \
+    yum install python3.11 -y && \
+    yum install python3.11-pip -y && \
+    pip3.11 install -r /requirements.txt && \
     yum clean all && \
     rm -rf /var/cache/yum
 
@@ -116,9 +116,9 @@ ENV HDFS_SECONDARYNAMENODE_USER=hdfs
 ENV HDFS_DATANODE_USER=hdfs
 ENV YARN_RESOURCEMANAGER_USER=yarn
 ENV YARN_NODEMANAGER_USER=yarn
-ENV PYSPARK_PYTHON=/usr/bin/python3
-ENV PYSPARK_DRIVER_PYTHO=/usr/bin/python3
-ENV SPARK_YARN_USER_ENV=/usr/bin/python3
+ENV PYSPARK_PYTHON=/usr/bin/python3.11
+ENV PYSPARK_DRIVER_PYTHON=/usr/bin/python3.11
+ENV SPARK_YARN_USER_ENV=/usr/bin/python3.11
 
 #EXPOSE 8020 8042 8088 9000 10020 19888 50010 50020 50070 50075 50090
 # Hadoop 3.0 changed ports :-(
