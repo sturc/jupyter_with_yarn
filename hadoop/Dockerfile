@@ -8,10 +8,10 @@
 
 #FROM centos:latest
 FROM quay.io/centos/centos:stream9
-ARG JAVA_VERSION=11
+ARG JAVA_VERSION=17
 ARG JAVA_RELEASE=JDK
 
-ARG HADOOP_VERSION=3.3.6
+ARG HADOOP_VERSION=3.4.3
 
 ARG TAR=hadoop-$HADOOP_VERSION.tar.gz
 
@@ -40,13 +40,13 @@ RUN set -eux && \
 
 COPY profile.d/java.sh /etc/profile.d/
 
-ENV JAVA_HOME=/usr
+ENV JAVA_HOME="/etc/alternatives/jre_openjdk/"
 
 RUN set -eux && \
     yum -y update && \ 
     yum install -y openssh-server openssh-clients tar which && \
     yum install -y gcc openssl-devel bzip2-devel libffi-devel make && \
-    yum install -y iputils net-tools procps 
+    yum install -y iputils net-tools procps sudo
 
 RUN set -eux && \
     yum install -y wget hostname && \
@@ -84,7 +84,8 @@ COPY conf/core-site.xml /hadoop/etc/hadoop/
 COPY conf/hdfs-site.xml /hadoop/etc/hadoop/
 COPY conf/yarn-site.xml /hadoop/etc/hadoop/
 COPY conf/mapred-site.xml /hadoop/etc/hadoop/
-COPY profile.d/hadoop.sh /etc/profile.d/
+COPY conf/hadoop-env.sh /hadoop/etc/hadoop/
+COPY profile.d/*.sh /etc/profile.d/
 COPY ssh/config /root/.ssh/
 
 RUN set -eux && \

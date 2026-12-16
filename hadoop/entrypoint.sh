@@ -16,7 +16,7 @@
 set -euo pipefail
 [ -n "${DEBUG:-}" ] && set -x
 
-export JAVA_HOME="$(dirname $(dirname $(readlink $(readlink $(which javac)))))"
+export JAVA_HOME="/etc/alternatives/jre_openjdk/"
 
 export PATH="$PATH:/hadoop/sbin:/hadoop/bin"
 

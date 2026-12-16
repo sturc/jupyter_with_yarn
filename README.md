@@ -30,3 +30,8 @@ For the Jupyter Lab Server:
 `docker exec -it notebook jupyter server list`
 
 The notebook is reachable with `http://localhost:8888`.
+
+The Hadoop NameNode and YARN ResourceManager web UIs are reachable at
+`http://localhost:9870` and `http://localhost:8088`. DataNode and NodeManager
+links in these UIs also use `localhost`; the corresponding UI ports are
+published by `docker-compose.yml`.

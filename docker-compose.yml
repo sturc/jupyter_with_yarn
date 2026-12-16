@@ -1,7 +1,6 @@
-version: "3"
 services:
   hadoop:
-    image: "csturm/hadoop-python:h3.3.6-p3.9.20-j11"
+    image: "csturm/hadoop-python:h3.4.3-p3.11-j11-v0"
     container_name: "hadoop"
     networks:
       hadoop_cluster:
@@ -18,11 +17,14 @@ services:
       - "9871:9871"
       - "10020:10020"
       - "19888:19888" 
+    volumes:
+      - "./hadoop/conf/hdfs-site.xml:/hadoop/etc/hadoop/hdfs-site.xml:ro"
+      - "./hadoop/conf/yarn-site.xml:/hadoop/etc/hadoop/yarn-site.xml:ro"
     # stdin_open: true
     # tty: true
   jupyter:
     #image: "quay.io/jupyter/pyspark-notebook@sha256:06c3d1db5d51f8be929f07a419b9f0374bbe7e9e22dd494e3fc2308c617c8f67"
-    image: "quay.io/jupyter/pyspark-notebook:spark-3.5.3"
+    image: "quay.io/jupyter/pyspark-notebook:spark-4.3.0"
     container_name: "notebook"
     environment:
       - HADOOP_CONF_DIR=/home/jovyan/hadoop-configs/
