@@ -20,6 +20,8 @@ services:
     volumes:
       - "./hadoop/conf/hdfs-site.xml:/hadoop/etc/hadoop/hdfs-site.xml:ro"
       - "./hadoop/conf/yarn-site.xml:/hadoop/etc/hadoop/yarn-site.xml:ro"
+    extra_hosts:
+      - "hdfs-dn.test:192.168.11.2"
     # stdin_open: true
     # tty: true
   jupyter:
@@ -38,7 +40,9 @@ services:
        - "./pyspark-notebook/before-notebook:/usr/local/bin/before-notebook.d/"
     networks:
       hadoop_cluster:
-        ipv4_address: "192.168.11.3"   
+        ipv4_address: "192.168.11.3"  
+    extra_hosts:
+       - "hdfs-dn.test:192.168.11.2"
   minio:
     container_name: Minio
     image: quay.io/minio/minio:latest
